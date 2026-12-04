@@ -1,0 +1,36 @@
+{
+  "label": "example",
+  "feature": "AI summary of a customer's history, shown before a call",
+  "plan": "docs/plans/2026-12-01-customer-summary.md",
+  "horizon_years": 2,
+  "value": {
+    "customers": 40,
+    "value_per_customer_per_year": 600,
+    "adoption": 0.5,
+    "confidence": 0.5,
+    "rationale": "Saves about 10 minutes of preparation per call, and helps close roughly one extra sale per customer per quarter. 40 paying customers; half are expected to use it."
+  },
+  "runtime_ai": [
+    {
+      "name": "summary generation",
+      "model": "claude-haiku-5-5",
+      "uses_per_year": 24000,
+      "tokens_per_use": {
+        "input": 6000,
+        "cache_write": 0,
+        "cache_read": 0,
+        "output": 500
+      },
+      "assumptions": "40 customers x 50% adoption x ~100 summaries a month; 6k-token context of past activity."
+    }
+  ],
+  "build_ai": {
+    "model_mix": {
+      "claude-opus-5-5": 0.75,
+      "claude-sonnet-5-5": 0.25
+    },
+    "sessions": 4,
+    "tokens_per_session": null,
+    "assumptions": "Plan has 9 tasks across backend + frontend; ~2-3 tasks per session with subagents. tokens_per_session null = use calibrated fallback."
+  }
+}

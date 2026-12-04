@@ -1,0 +1,265 @@
+cff-version: 1.2.0
+message: >-
+  If you use this tool, please cite it as below. If you quote one of its numbers,
+  cite the study the number came from, listed under references. None of the
+  research is ours.
+title: "footprint: a thought experiment on what a feature costs in AI"
+type: software
+authors:
+  - name: "The footprint contributors"
+repository-code: "https://github.com/billythebarista/footprint"
+date-released: "2026-12-04"
+license: Apache-2.0
+abstract: >-
+  A Claude Code skill that scores a planned software feature out of 100: half for
+  the return on the AI spent building and running it, half for the carbon that AI
+  emits. The energy figures are modelled from published studies of other providers'
+  models and are uncertain by more than a factor of ten. It is a prompt for a
+  planning conversation, not a measurement.
+keywords:
+  - AI energy use
+  - carbon footprint
+  - LLM inference
+  - Claude Code
+  - thought experiment
+references:
+  # Energy per prompt, token or session. The ids in notes match SOURCES.md.
+  - type: article
+    title: "Measuring the environmental impact of delivering AI at Google Scale"
+    authors:
+      - given-names: Cooper
+        family-names: Elsworth
+      - given-names: Keguo
+        family-names: Huang
+      - given-names: David
+        family-names: Patterson
+      - given-names: Ian
+        family-names: Schneider
+      - given-names: Robert
+        family-names: Sedivy
+      - given-names: Savannah
+        family-names: Goodman
+      - given-names: Ben
+        family-names: Townsend
+      - given-names: Parthasarathy
+        family-names: Ranganathan
+      - given-names: Jeff
+        family-names: Dean
+      - given-names: Amin
+        family-names: Vahdat
+      - given-names: Ben
+        family-names: Gomes
+      - given-names: James
+        family-names: Manyika
+    year: 2025
+    url: "https://arxiv.org/abs/2508.15734"
+    notes: "S1. arXiv:2508.15734. Basis of the low estimate."
+  - type: blog
+    title: "How much energy does ChatGPT use?"
+    authors:
+      - name: "Epoch AI"
+    year: 2025
+    url: "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use"
+    notes: "S2. The root of the central estimate."
+  - type: blog
+    title: "Electricity use of AI coding agents"
+    authors:
+      - given-names: Simon
+        family-names: Couch
+    year: 2026
+    url: "https://www.simonpcouch.com/blog/2026-01-20-cc-impact/"
+    notes: "S3. The central per-token factors."
+  - type: blog
+    title: "The real energy use of agentic AI"
+    authors:
+      - given-names: Zeke
+        family-names: Hausfather
+    year: 2026
+    url: "https://skepticalscience.com/print.php?n=6600"
+    notes: "S4. Source of the cache-read ratios."
+  - type: report
+    title: "Estimating GHG emissions from AI use: framework for corporate-level measurement"
+    authors:
+      - name: "Watershed"
+    year: 2026
+    url: "https://watershed.com/en-GB/blog/ai-emissions-framework"
+    notes: "S5. The method, and the low and high factors."
+  - type: article
+    title: "Energy Use of AI Inference, Efficiency Pathways, and Test-Time Scaling"
+    authors:
+      - given-names: Felipe
+        family-names: Oviedo
+      - given-names: Fiodar
+        family-names: Kazhamiaka
+      - given-names: Esha
+        family-names: Choukse
+      - given-names: Allen
+        family-names: Kim
+      - given-names: Amy
+        family-names: Luers
+      - given-names: Melanie
+        family-names: Nakagawa
+      - given-names: Ricardo
+        family-names: Bianchini
+      - given-names: "Juan M."
+        family-names: "Lavista Ferres"
+    journal: "Joule"
+    year: 2026
+    doi: "10.1016/j.joule.2026.102430"
+    url: "https://arxiv.org/abs/2509.20241"
+    notes: "S6. arXiv:2509.20241. Cross-check."
+  - type: article
+    title: "How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference"
+    authors:
+      - given-names: Nidhal
+        family-names: Jegham
+      - given-names: Marwan
+        family-names: Abdelatti
+      - given-names: "Chan Young"
+        family-names: Koh
+      - given-names: Lassad
+        family-names: Elmoubarki
+      - given-names: Abdeltawab
+        family-names: Hendawi
+    year: 2025
+    url: "https://arxiv.org/abs/2505.09598"
+    notes: "S7. arXiv:2505.09598, v6. Cross-check, and the top of the published range."
+  - type: data
+    title: "CLEER dataset, version CLEER-Text-0926"
+    authors:
+      - name: "Sustainable AI Group"
+    year: 2026
+    url: "https://github.com/sustainableaigroup/CLEER"
+    notes: "S8. Licensed CC BY-NC 4.0. Figures are cited; no data is redistributed. Used for the model multipliers and as a cross-check."
+  - type: website
+    title: "EcoLogits: LLM inference methodology"
+    authors:
+      - name: "EcoLogits"
+    url: "https://ecologits.ai/latest/methodology/llm_inference/"
+    notes: "S9. Used for data-centre overhead and the model multipliers."
+  - type: article
+    title: "The SIMPLE Law for Energy Cost of LLM Inference"
+    authors:
+      - given-names: Hiari
+        family-names: "Pizzini Cavagna"
+      - given-names: Andrea
+        family-names: Proia
+      - given-names: Daniele
+        family-names: Cesarini
+      - given-names: Zeynep
+        family-names: Kiziltan
+      - given-names: Andrea
+        family-names: Bartolini
+    year: 2026
+    url: "https://arxiv.org/abs/2611.03330"
+    notes: "S10. arXiv:2611.03330. Why cached tokens still cost energy."
+  - type: article
+    title: "TokenPowerBench: Benchmarking the Power Consumption of LLM Inference"
+    authors:
+      - given-names: Chenxu
+        family-names: Niu
+      - given-names: Wei
+        family-names: Zhang
+      - given-names: Jie
+        family-names: Li
+      - given-names: Yongjian
+        family-names: Zhao
+      - given-names: Tongyang
+        family-names: Wang
+      - given-names: Xi
+        family-names: Wang
+      - given-names: Yong
+        family-names: Chen
+    year: 2025
+    url: "https://arxiv.org/abs/2512.03024"
+    notes: "S11. arXiv:2512.03024. How energy per token grows with model size and prompt length."
+  - type: article
+    title: "From Prompts to Power: Measuring the Energy Footprint of LLM Inference"
+    authors:
+      - given-names: Francisco
+        family-names: Caravaca
+      - given-names: "Ángel"
+        family-names: Cuevas
+      - given-names: "Rubén"
+        family-names: Cuevas
+    year: 2025
+    url: "https://arxiv.org/abs/2511.05597"
+    notes: "S12. arXiv:2511.05597. Context."
+  - type: blog
+    title: "Our contribution to a global environmental standard for AI"
+    authors:
+      - name: "Mistral AI"
+    year: 2025
+    url: "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai"
+    notes: "S13. Context."
+  - type: blog
+    title: "The gentle singularity"
+    authors:
+      - given-names: Sam
+        family-names: Altman
+    year: 2025
+    url: "https://blog.samaltman.com/the-gentle-singularity"
+    notes: "S14. Context."
+  - type: software
+    title: "claude-carbon: methodology"
+    authors:
+      - name: "claude-carbon"
+    url: "https://github.com/metztim/claude-carbon/blob/main/METHODOLOGY.md"
+    notes: "S15. One input to the model multipliers."
+  # Grid, water and data centres
+  - type: report
+    title: "Global Electricity Review 2026"
+    authors:
+      - name: "Ember"
+    year: 2026
+    url: "https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions"
+    notes: "S16. The default grid carbon intensity."
+  - type: data
+    title: "eGRID summary data"
+    authors:
+      - name: "United States Environmental Protection Agency"
+    year: 2025
+    url: "https://www.epa.gov/egrid/summary-data"
+    notes: "S17. Alternative US grid figures."
+  - type: blog
+    title: "Making eGRID 2024 data easily accessible"
+    authors:
+      - name: "Cornerstone"
+    year: 2026
+    url: "https://www.cornerstonedata.org/blog/egrid2024"
+    notes: "S17. Alternative US grid figures."
+  - type: article
+    title: "Making AI Less \"Thirsty\": Uncovering and Addressing the Secret Water Footprint of AI Models"
+    authors:
+      - given-names: Pengfei
+        family-names: Li
+      - given-names: Jianyi
+        family-names: Yang
+      - given-names: "Mohammad A."
+        family-names: Islam
+      - given-names: Shaolei
+        family-names: Ren
+    year: 2025
+    url: "https://arxiv.org/abs/2304.03271"
+    notes: "S18. arXiv:2304.03271, v5. Both water defaults."
+  # Money
+  - type: data
+    title: "GDP (current US$)"
+    authors:
+      - name: "World Bank"
+    url: "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+    notes: "S19. World output."
+  - type: website
+    title: "Fossil fuel CO2 emissions hit record high in 2025"
+    authors:
+      - name: "Global Carbon Project"
+    year: 2025
+    url: "https://globalcarbonbudget.org/fossil-fuel-co2-emissions-hit-record-high-in-2025/"
+    notes: "S20. With S19, the world's value per kg of CO2."
+  - type: website
+    title: "Pricing"
+    authors:
+      - name: "Anthropic"
+    year: 2026
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+    notes: "S21. Token prices."
