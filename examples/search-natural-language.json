@@ -1,0 +1,33 @@
+{
+  "label": "Natural language",
+  "feature": "Search box that understands plain-English questions",
+  "plan": "README worked example",
+  "horizon_years": 2,
+  "value": {
+    "annual_value": 50000,
+    "rationale": "An invented figure. Both versions of the search are assumed to be worth the same, so that the only difference is the AI."
+  },
+  "runtime_ai": [
+    {
+      "name": "turn the question into a search",
+      "model": "claude-sonnet-5-5",
+      "uses_per_year": 1200000,
+      "tokens_per_use": {
+        "input": 3000,
+        "cache_write": 0,
+        "cache_read": 0,
+        "output": 200
+      },
+      "assumptions": "100,000 searches a month. 3,000 input and 200 output tokens on Sonnet 5.5 cost $0.008 a search."
+    }
+  ],
+  "build_ai": {
+    "model_mix": {
+      "claude-opus-5-5": 0.75,
+      "claude-sonnet-5-5": 0.25
+    },
+    "sessions": 6,
+    "tokens_per_session": null,
+    "assumptions": "Six typical sessions, the same for both versions. tokens_per_session null = use the config fallback."
+  }
+}

@@ -10,17 +10,33 @@ you plan a feature, type `/footprint` and it gives the plan one score out of 100
 - **50 points for the environment.** How much carbon does that AI emit, and how much value do
   you get for each kilogram?
 
+Here is the same search box, planned two ways. Both are assumed to be worth the same to
+customers. One calls a model on every search and the other does not:
+
 ```text
      ····█████
-   ······███████      example
- ▒▒▒··       █████
- ▒▒▒▒         ████    85 out of 100: Great
-▒▒▒▒    85     ████   ✓ meets the target of 60
+   ······███████      Natural language
+ ·····       █████
+ ····         ██▒▒    45 out of 100: Weak
+····    45     ▒▒▒▒   ✗ below the target of 60
+ ····  /100   ▒▒▒▒
+ ·····       ▒▒▒▒▒    █ ROI          20 of 50
+   ········▒▒▒▒▒      ▒ Environment  25 of 50
+     ·······▒▒          35 to 45 across energy estimates
+
+     ▒▒▒▒█████
+   ▒▒▒▒▒▒███████      OpenSearch
+ ▒▒▒▒▒       █████
+ ▒▒▒▒         ████    100 out of 100: Great
+▒▒▒▒    100    ████   ✓ meets the target of 60
  ▒▒▒▒  /100   ████
- ▒▒▒▒▒       █████    █ ROI          45 of 50
-   ▒▒▒▒▒▒▒▒█████      ▒ Environment  40 of 50
-     ▒▒▒▒▒▒▒██          80 to 90 across energy estimates
+ ▒▒▒▒▒       █████    █ ROI          50 of 50
+   ▒▒▒▒▒▒▒██████      ▒ Environment  50 of 50
+     ▒▒▒▒▒████          95 to 100 across energy estimates
 ```
+
+The numbers behind these two rings are in
+[the worked example](#a-worked-example-two-ways-to-build-search).
 
 ## Why this exists
 
@@ -70,9 +86,23 @@ think that is reason enough to look at it while a feature is still only a plan.
 
 ## What you get
 
-By default you get the ring above: one score, where the points came from, and the range
-across the energy estimates. Ask for the breakdown and you get the four parts behind it, each
-worth 25 points, with the facts and what would earn the next points:
+By default you get a ring: one score, where the points came from, and the range across the
+energy estimates. This one is `estimate.example.json`:
+
+```text
+     ····█████
+   ······███████      example
+ ▒▒▒··       █████
+ ▒▒▒▒         ████    85 out of 100: Great
+▒▒▒▒    85     ████   ✓ meets the target of 60
+ ▒▒▒▒  /100   ████
+ ▒▒▒▒▒       █████    █ ROI          45 of 50
+   ▒▒▒▒▒▒▒▒█████      ▒ Environment  40 of 50
+     ▒▒▒▒▒▒▒██          80 to 90 across energy estimates
+```
+
+Ask for the breakdown and you get the four parts behind it, each worth 25 points, with the
+facts and what would earn the next points:
 
 ```text
 ROI
@@ -121,6 +151,65 @@ Two reference points for the environment thresholds:
 
 The carbon thresholds are a factor of 10 apart because the energy estimates are that
 uncertain.
+
+## A worked example: two ways to build search
+
+A product needs a search box and expects 100,000 searches a month. There are two plans:
+
+- **Natural language.** People type a question in plain English and a model turns it into a
+  search. Each search costs about $0.008 in tokens: 3,000 input and 200 output tokens on
+  Sonnet 5.5.
+- **OpenSearch.** Keyword search with filters. No model runs when someone searches.
+
+To isolate the AI, we assume that both are worth the same to customers, $50,000 a year, and
+that both take the same six sessions to build. The $50,000 is invented.
+
+| Over two years | Natural language | OpenSearch |
+|---|---|---|
+| AI spend | $19,218 | $18 |
+| Return on AI spend | 5.2× | 5,488× |
+| Running cost | $9,600 a year, 19.2% of the value | none |
+| Electricity | 2,172 kWh | 2 kWh |
+| Carbon, central estimate | 932 kg CO2e | 0.9 kg CO2e |
+| Carbon, low to high | 736 to 1,778 kg | 0.3 to 3.5 kg |
+| Value per kg CO2e | $107 | $110,013 |
+| **Score** | **45** (35 to 45) | **100** (95 to 100) |
+
+What the example shows:
+
+- **The running matters far more than the build.** Building either version costs about $18 of
+  AI and emits under 1 kg of CO2e. The 2.4 million searches cost $19,200 and emit about
+  930 kg.
+- **The score depends on the value.** At $25,000 a year the natural language version scores
+  30, at $100,000 it scores 50, and it reaches the target of 60 at $250,000. OpenSearch
+  scores 100 at every one of these.
+- **A smaller model changes the answer.** The same call on Haiku 5.5 costs $0.0004 a search,
+  or $480 a year, and emits 234 kg (184 to 447). That version scores 75. It only counts if the
+  smaller model understands the questions as well as the larger one, which you would have to
+  test.
+
+```text
+                         ROI   Running    Carbon  Value/kg   Score
+Natural language       10/25     10/25     10/25     15/25      45
+OpenSearch             25/25     25/25     25/25     25/25     100
+Smaller model          25/25     20/25     10/25     20/25      75
+```
+
+What the example leaves out:
+
+- **OpenSearch is not free of carbon.** The tool counts AI tokens and nothing else. It ignores
+  the electricity and hosting of the search cluster, so 100 means "no AI when it runs" and
+  does not mean "no footprint". A natural language search usually needs the same cluster
+  underneath.
+- **The two may not be worth the same.** If natural language search finds what keyword search
+  misses, its value is higher and the gap narrows. The tool cannot tell you that. Your
+  customers can.
+
+To run it yourself:
+
+```zsh
+python3 scripts/score.py examples/search-natural-language.json examples/search-opensearch.json examples/search-natural-language-small-model.json --chart --detail
+```
 
 ## Install and run
 
